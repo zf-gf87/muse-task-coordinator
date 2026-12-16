@@ -80,3 +80,4 @@ Durable Object 记录（`event:<seq>`，保留最近 10000 条，单条 detail �
 npm test   # node --test，无需 wrangler
 ```
 部署说明：通过 Cloudflare Workers Builds 从 main 分支自动部署。
+重新部署说明：修复 workers.dev 路由后再次触发构建部署。
