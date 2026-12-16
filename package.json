@@ -1,0 +1,23 @@
+{
+  "name": "muse-task-coordinator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "cloudflare": {
+    "bindings": {
+      "COORDINATOR_TOKEN": {
+        "description": "Required. Long random Bearer token for the hub API, e.g. output of `openssl rand -hex 32`. Save it in your password manager."
+      },
+      "MAX_RETRIES": {
+        "description": "Optional. Max task retries (default 2)."
+      },
+      "COORDINATOR_OWNER_TOKEN": {
+        "description": "Recommended. Separate owner token for dashboard login / creating tasks (openssl rand -hex 32, different from COORDINATOR_TOKEN). If unset, COORDINATOR_TOKEN is used for both."
+      }
+    }
+  }
+}

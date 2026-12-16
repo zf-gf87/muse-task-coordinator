@@ -1,0 +1,20 @@
+# ===== 配置区（部署时改）=====
+name = "muse-task-coordinator"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+# 证书：*.workers.dev 与自定义域名都由 Cloudflare 自动签发/续期，
+# 无需 certbot。自定义域名示例（取消注释并改成你的域名，域名须
+# 已接入同一 CF 账号，绑定后 CF 自动配证书）：
+# routes = [{ pattern = "coordinator.example.com", custom_domain = true }]
+# ===== 配置区结束 =====
+
+[vars]
+MAX_RETRIES = "2"
+
+[[durable_objects.bindings]]
+name = "COORDINATOR"
+class_name = "CoordinatorHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CoordinatorHub"]
