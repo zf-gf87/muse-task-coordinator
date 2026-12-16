@@ -1,5 +1,5 @@
 # ===== 配置区（部署时改）=====
-name = "muse-task-coordinator-hub"
+name = "muse-task-coordinator"
 main = "src/worker.js"
 compatibility_date = "2026-01-01"
 # 证书：*.workers.dev 与自定义域名都由 Cloudflare 自动签发/续期，
